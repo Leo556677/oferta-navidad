@@ -1,0 +1,283 @@
+<!doctype html>
+<html lang="es">
+<head>
+<!-- Google Analytics 4: medición base minimizada para un sitio médico -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-VN4XKX25MW"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag("js", new Date());
+(function(){
+  var rawUrl = new URL(window.location.href);
+  var neutralPath = "/contenido-medico";
+  var neutralTitle = "Contenido médico | Dr. Olano";
+
+  if(rawUrl.pathname === "/" || rawUrl.pathname === ""){
+    neutralPath = "/";
+    neutralTitle = "Inicio | Dr. Olano";
+  }else if(rawUrl.pathname === "/doctor-olano"){
+    neutralPath = "/perfil-profesional";
+    neutralTitle = "Perfil profesional | Dr. Olano";
+  }else if(rawUrl.pathname === "/reserva" || rawUrl.pathname === "/reserva-s"){
+    neutralPath = "/reserva";
+    neutralTitle = "Reserva | Dr. Olano";
+  }else if(rawUrl.pathname === "/privacidad"){
+    neutralPath = "/privacidad";
+    neutralTitle = "Privacidad | Dr. Olano";
+  }
+
+  var safeUrl = new URL(rawUrl.origin + neutralPath);
+  ["utm_source","utm_medium","utm_campaign","utm_content","utm_term","utm_id"].forEach(function(key){
+    if(rawUrl.searchParams.has(key)) safeUrl.searchParams.set(key, rawUrl.searchParams.get(key));
+  });
+
+  var safeReferrer = "";
+  if(document.referrer){
+    try{
+      var ref = new URL(document.referrer);
+      safeReferrer = ref.origin === rawUrl.origin ? rawUrl.origin + "/" : ref.origin + "/";
+    }catch(e){
+      safeReferrer = "";
+    }
+  }
+
+  gtag("config", "G-VN4XKX25MW", {
+    allow_google_signals: false,
+    allow_ad_personalization_signals: false,
+    allow_interest_groups: false,
+    page_location: safeUrl.toString(),
+    page_title: neutralTitle,
+    page_referrer: safeReferrer
+  });
+})();
+</script>
+
+
+
+<!-- Metricool: tracker compartido en todas las rutas; solo conserva UTMs y oculta parámetros sensibles al medir. -->
+
+
+<!-- Componente público compartido: redes oficiales en el pie de página -->
+
+<!-- TikTok Pixel: medición mínima para doctorolano.pe. No envía formularios ni parámetros médicos. -->
+<script>
+(function(w,d,t){
+  const PIXEL_ID='DAO3TGRC77U88MSNTUGG';
+  const originalHref=w.location.href;
+  const originalState=history.state;
+  try{w.__olanoAttributionQuery=w.location.search||''}catch(e){}
+
+  function safeUrl(){
+    try{
+      const src=new URL(originalHref),safe=new URL(src.origin+src.pathname);
+      ['utm_source','utm_medium','utm_id','ttclid'].forEach(k=>{
+        if(src.searchParams.has(k))safe.searchParams.set(k,src.searchParams.get(k));
+      });
+      return safe.toString();
+    }catch(e){return w.location.origin+w.location.pathname}
+  }
+  const sanitized=safeUrl();
+  try{if(w.location.href!==sanitized)history.replaceState(originalState,'',sanitized)}catch(e){}
+
+  w.TiktokAnalyticsObject=t;
+  var ttq=w[t]=w[t]||[];
+  ttq.methods=["page","track","identify","instances","debug","on","off","once","ready","alias","group","enableCookie","disableCookie","holdConsent","revokeConsent","grantConsent"];
+  ttq.setAndDefer=function(q,m){q[m]=function(){q.push([m].concat(Array.prototype.slice.call(arguments,0)))}};
+  for(var i=0;i<ttq.methods.length;i++)ttq.setAndDefer(ttq,ttq.methods[i]);
+  ttq.instance=function(id){for(var q=ttq._i[id]||[],j=0;j<ttq.methods.length;j++)ttq.setAndDefer(q,ttq.methods[j]);return q};
+  ttq.load=function(id,opt){
+    var r="https://analytics.tiktok.com/i18n/pixel/events.js",n=d.createElement("script");
+    ttq._i=ttq._i||{};ttq._i[id]=[];ttq._i[id]._u=r;
+    ttq._t=ttq._t||{};ttq._t[id]=+new Date;
+    ttq._o=ttq._o||{};ttq._o[id]=opt||{};
+    n.type="text/javascript";n.async=true;n.src=r+"?sdkid="+id+"&lib="+t;
+    var s=d.getElementsByTagName("script")[0];s.parentNode.insertBefore(n,s);
+  };
+
+  let restored=false;
+  function restore(){
+    if(restored)return;restored=true;
+    try{if(w.location.href===sanitized&&originalHref!==sanitized)history.replaceState(originalState,'',originalHref)}catch(e){}
+  }
+
+  ttq.load(PIXEL_ID);
+  ttq.ready(function(){
+    try{ttq.page()}finally{setTimeout(restore,80)}
+  });
+  setTimeout(restore,2500);
+})(window,document,'ttq');
+</script><!-- Píxel de Meta «DR OLANO | WEB». Va después del de TikTok.
+     1) Deja la URL solo con datos de campaña (quita servicio, tokens y cualquier dato médico) y la mantiene así.
+     2) Sin coincidencia automática: Meta no recibe el texto de los botones ni de los formularios.
+     3) Solo eventos con nombres neutros y sin parámetros (window.olanoMeta). -->
+<script>
+(function(w,d){
+  var ID="2579515552504402";
+  var ALLOW=["utm_source","utm_medium","utm_campaign","utm_content","utm_term","utm_id","fbclid","ttclid"];
+  w.__olanoUrlAllow=ALLOW;
+  try{
+    // La URL original ya la guardó el píxel de TikTok; si no, se guarda aquí para el resto de scripts.
+    var orig=typeof w.__olanoAttributionQuery==="string"?w.__olanoAttributionQuery:w.location.search;
+    w.__olanoAttributionQuery=orig||"";
+    var src=new URLSearchParams(orig||""),safe=new URLSearchParams();
+    ALLOW.forEach(function(k){if(src.has(k))safe.set(k,src.get(k))});
+    var qs=safe.toString(),target=w.location.pathname+(qs?"?"+qs:"")+w.location.hash;
+    if(w.location.pathname+w.location.search+w.location.hash!==target)history.replaceState(history.state,"",target);
+  }catch(e){}
+
+  !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version="2.0";n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(w,d,"script","https://connect.facebook.net/en_US/fbevents.js");
+  fbq("set","autoConfig",false,ID);
+  fbq("init",ID);
+  fbq("track","PageView");
+
+  // Evento a Meta sin parámetros. standard=true para eventos estándar (ViewContent).
+  // Los clics a WhatsApp salen como el personalizado ContactoWhatsApp.
+  // once=true lo envía una sola vez por visita.
+  w.olanoMeta=function(name,standard,once){
+    try{
+      if(once){var k="olanoMetaOnce:"+name;if(sessionStorage.getItem(k)==="1")return;sessionStorage.setItem(k,"1")}
+      fbq(standard?"track":"trackCustom",name);
+    }catch(e){}
+  };
+
+  // ReservaConfirmada: evento PERSONALIZADO (Meta no deja salir el estándar Schedule en este píxel),
+  // sin parámetros, UNA sola vez por reserva (clave = id de la reserva).
+  // Lo llama conversion-funnel-v8.js apenas el servidor confirma la reserva, antes de que
+  // la página salte a WhatsApp. Es el único lugar que lo envía.
+  // El nombre de la función se mantiene (olanoMetaSchedule) para no tocar a quienes la llaman.
+  w.olanoMetaSchedule=function(id){
+    try{
+      var key="olanoMetaSchedule:"+String(id||"").trim();
+      if(!id)return;
+      if(sessionStorage.getItem(key)==="1")return;
+      sessionStorage.setItem(key,"1");
+      fbq("trackCustom","ReservaConfirmada");
+    }catch(e){}
+  };
+})(window,document);
+</script>
+<!-- Microsoft Clarity: grabaciones de sesión y mapas de calor.
+     Se activa al poner el ID del proyecto en CLARITY_ID. Nombre, celular, resumen y código de la cita quedan ocultos. -->
+<script>
+(function(w,d){
+  var CLARITY_ID="zbgax2wkkx";
+  if(!CLARITY_ID)return;
+  var MASK='#clientName,#clientPhone,.field,#summary,#bookingCode,.done,#novareNoteBox,.jpago';
+  function mask(){try{d.querySelectorAll(MASK).forEach(function(el){el.setAttribute("data-clarity-mask","true")})}catch(e){}}
+  (function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y)})(w,d,"clarity","script",CLARITY_ID);
+  if(d.readyState==="loading")d.addEventListener("DOMContentLoaded",mask);else mask();
+  // La reserva agrega bloques después de cargar: se vuelven a ocultar.
+  var pend=false;
+  if("MutationObserver" in w)new MutationObserver(function(){if(pend)return;pend=true;setTimeout(function(){pend=false;mask()},250)}).observe(d.documentElement,{childList:true,subtree:true});
+})(window,document);
+</script>
+
+<meta charset="utf-8">
+<title>Obtén tu 20 % de descuento navideño</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,follow">
+<meta name="theme-color" content="#071A2E">
+<link rel="icon" href="/assets/logo-isotipo-128.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;800&family=Fraunces:opsz,wght@9..144,800&display=swap">
+<style>
+/* Navidad: una sola pantalla, nieve cayendo, luces, foto del doctor, sello del 20 % y UN solo botón a WhatsApp. */
+:root{--bg:#071A2E;--fg:#F2FBFB;--mut:#B6CCDA;--teal:#18C0C0;--tealL:#6FE3E3;--line:#1C456E;--red:#D62839;--redD:#A31A29;--gold:#FFD36B;--display:'Fraunces',Georgia,serif;--body:'Manrope',system-ui,sans-serif}
+*{box-sizing:border-box}
+html,body{overflow-x:clip}
+body{margin:0;background:radial-gradient(120% 80% at 50% 0%,#0F3558 0%,#071A2E 55%,#040E1A 100%) fixed;color:var(--fg);font-family:var(--body);font-size:16px;line-height:1.5;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+#snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:5}
+.lights{position:fixed;left:0;right:0;top:0;height:38px;z-index:6;pointer-events:none;background:url(/assets/navidad-guirnalda.webp) repeat-x 0 0/auto 38px;filter:drop-shadow(0 4px 8px rgba(0,0,0,.45));animation:glow 2.4s ease-in-out infinite}
+@keyframes glow{0%,100%{filter:drop-shadow(0 4px 8px rgba(0,0,0,.45)) brightness(1)}50%{filter:drop-shadow(0 0 12px rgba(255,211,107,.7)) brightness(1.25)}}
+.w{max-width:520px;margin:0 auto;padding:130px 0 40px;min-height:60vh;position:relative;z-index:2;text-align:center}
+.brand{font-size:.7rem;letter-spacing:.16em;text-transform:uppercase;font-weight:800;color:var(--tealL)}
+h1{font-family:var(--display);font-weight:800;font-size:clamp(1.9rem,9vw,2.6rem);line-height:1.04;margin:0}
+h1 em{font-style:normal;color:var(--gold);text-shadow:0 0 22px rgba(255,211,107,.45)}
+.wa-cta .bdg{flex:none;padding:3px 9px;border-radius:99px;background:var(--red);color:#fff;font-weight:800;font-size:.8rem}
+
+.loc{position:relative;z-index:2;max-width:520px;margin:0 auto;padding:26px 0 40px;border-top:1px solid var(--line);text-align:left}
+.loc h2{font-family:var(--display);font-size:1.4rem;margin:0 0 8px}
+.loc a{color:var(--tealL);font-weight:800}
+.fine{font-size:.75rem;color:var(--mut);margin-top:14px}
+/* Botón único de WhatsApp, fijo abajo */
+.wabar{position:fixed;left:0;right:0;bottom:0;z-index:50;padding:0 max(22px,env(safe-area-inset-left,0px)) calc(18px + env(safe-area-inset-bottom,0px)) max(22px,env(safe-area-inset-right,0px));overflow:hidden;pointer-events:none;background:linear-gradient(180deg,rgba(7,26,46,0),rgba(7,26,46,.94) 38%)}
+.wabar-in{max-width:520px;margin:0 auto;padding-top:26px;pointer-events:none}
+.wa-hint{display:flex;align-items:center;justify-content:center;gap:6px;width:max-content;max-width:100%;margin:0 auto 8px;padding:4px 12px 4px 14px;border-radius:99px;background:#071A2E;border:1px solid var(--gold);font-weight:800;font-size:.84rem;color:var(--gold)}
+.wa-hint svg{width:22px;height:22px;fill:none;stroke:#25D366;stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round;animation:wadown 1s ease-in-out infinite}
+@keyframes wadown{0%,100%{transform:translateY(-3px)}50%{transform:translateY(5px)}}
+.wa-cta{pointer-events:auto;position:relative;display:flex;align-items:center;gap:12px;width:100%;min-height:68px;padding:10px 16px 10px 12px;border-radius:18px;background:linear-gradient(135deg,#25D366,#1FA855);color:#04210F;text-decoration:none;box-shadow:0 8px 26px rgba(37,211,102,.45),0 0 0 3px rgba(255,211,107,.55) inset;animation:wabeat 1.5s ease-in-out infinite;-webkit-tap-highlight-color:transparent;text-align:left}
+.wa-cta::before,.wa-cta::after{content:"";position:absolute;inset:0;border-radius:18px;border:3px solid rgba(37,211,102,.75);animation:waring 1.8s ease-out infinite;pointer-events:none}
+.wa-cta::after{animation-delay:.9s}
+@keyframes waring{0%{transform:scale(1);opacity:.9}100%{transform:scale(1.07,1.4);opacity:0}}
+@keyframes wabeat{0%,100%{transform:scale(1)}50%{transform:scale(1.025)}}
+.wa-cta:active{transform:scale(.97);animation:none}
+.wa-ico{flex:none;width:48px;height:48px;border-radius:50%;background:#fff;display:grid;place-items:center;box-shadow:0 2px 8px rgba(0,0,0,.18)}
+.wa-ico svg{width:32px;height:32px;fill:#25D366}
+.wa-t{flex:1;display:flex;flex-direction:column;line-height:1.15;min-width:0}
+.wa-t b{font-size:1rem;white-space:nowrap;font-weight:800;color:#03200E}
+.wa-t small{font-size:.78rem;font-weight:700;color:#0A3D1C;opacity:.9}
+.wa-go{flex:none;width:34px;height:34px;border-radius:50%;background:rgba(4,33,15,.9);display:grid;place-items:center;animation:wanudge 1s ease-in-out infinite}
+.wa-go svg{width:20px;height:20px;fill:none;stroke:#fff;stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round}
+@keyframes wanudge{0%,100%{transform:translateX(0)}50%{transform:translateX(5px)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}#snow{display:none}}
+
+.fine{max-width:520px;margin:0 auto;padding:0 0 150px;position:relative;z-index:2;text-align:center}
+.pie{font-size:.8rem;color:var(--mut);font-weight:700}
+</style>
+</head>
+<body>
+<canvas id="snow" aria-hidden="true"></canvas>
+<div class="lights" aria-hidden="true"></div>
+<div class="w"><h1><em>20 %</em> de descuento navideño</h1><p class="sub" style="margin-top:14px;color:#B6CCDA;font-weight:700">Toca el botón verde y escríbenos por WhatsApp.</p></div>
+<div class="fine"><p class="pie">Consultorio Dr. Olano · Av. Pacayal 1243, Carabayllo, Lima.</p><p class="pie" style="font-weight:500">Descuento sujeto a evaluación médica. Solo mayores de 18 años. Todo procedimiento tiene riesgos, que se explican en la evaluación médica. Los resultados no se garantizan.</p></div>
+<div class="wabar"><div class="wabar-in">
+<div class="wa-hint" aria-hidden="true"><span>Toca aquí para pedir tu 20 %</span> <svg viewBox="0 0 24 24"><path d="M12 4v15M5 13l7 7 7-7"/></svg></div>
+<a class="wa-cta" id="wacta" data-lugar="oferta_navidad" href="https://wa.me/51953358328?text=Hola%20Dr.%20Olano%2C%20quiero%20mi%2020%25%20de%20descuento%20navide%C3%B1o" target="_blank" rel="noopener" aria-label="Obtener mi 20 por ciento de descuento navideño por WhatsApp">
+<span class="wa-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg></span>
+<span class="wa-t"><b>Obtener mi 20 % de descuento</b><small>Te respondemos al instante</small></span>
+<span class="bdg pn">20%</span><span class="wa-go"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+</a>
+</div></div>
+<script>
+/* Nieve con el copo-estrella de las campañas de Impulso (ligera; se pausa si la pestaña no se ve) */
+(function(){
+var c=document.getElementById('snow');if(!c||!c.getContext)return;
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var x=c.getContext('2d'),W,H,dpr=Math.min(window.devicePixelRatio||1,2),F=[],N=34,run=true,img=new Image();img.src='/assets/navidad-copo.webp';
+function size(){W=window.innerWidth;H=window.innerHeight;c.width=W*dpr;c.height=H*dpr;x.setTransform(dpr,0,0,dpr,0,0)}
+function mk(top){return{x:Math.random()*W,y:top?-30:Math.random()*H,r:9+Math.random()*20,v:.6+Math.random()*1.3,s:Math.random()*6.28,a:.55+Math.random()*.45,g:Math.random()*6.28,gv:(Math.random()-.5)*.03}}
+size();for(var i=0;i<N;i++)F.push(mk(false));
+window.addEventListener('resize',size);
+document.addEventListener('visibilitychange',function(){run=!document.hidden;if(run)draw()});
+function draw(){if(!run)return;x.clearRect(0,0,W,H);
+ for(var i=0;i<N;i++){var f=F[i];f.y+=f.v;f.s+=.02;f.x+=Math.sin(f.s)*.7;f.g+=f.gv;
+  if(f.y>H+30){F[i]=mk(true);continue}
+  x.save();x.globalAlpha=f.a;x.translate(f.x,f.y);x.rotate(f.g);
+  if(img.complete&&img.naturalWidth)x.drawImage(img,-f.r/2,-f.r/2,f.r,f.r*img.naturalHeight/img.naturalWidth);
+  else{x.fillStyle='#fff';x.beginPath();x.arc(0,0,f.r/6,0,6.283);x.fill()}
+  x.restore()}
+ requestAnimationFrame(draw)}
+draw();
+})();
+/* Medición: mismo criterio que /belleza/ (GA4 con datos neutros; Meta solo nombres neutros sin parámetros) */
+(function(){
+var t0=Date.now(),w=window,d=document;
+function seg(){return Math.round((Date.now()-t0)/1000)}
+function ga(n,p){try{if(w.gtag)w.gtag('event',n,p||{})}catch(_){}}
+function mt(n,std,once){try{if(w.olanoMeta)w.olanoMeta(n,!!std,!!once)}catch(_){}}
+function cl(a,b,c){try{if(w.clarity)w.clarity(a,b,c)}catch(_){}}
+ga('oferta_visible',{});
+[5,15,30].forEach(function(s){setTimeout(function(){if(!d.hidden)ga('oferta_permanencia',{segundos:s})},s*1000)});
+var loc=d.querySelector('.loc'),scrolled=false;
+w.addEventListener('scroll',function(){scrolled=true},{passive:true,once:true});
+if(loc&&w.IntersectionObserver){var io=new IntersectionObserver(function(es){if(es[0].isIntersecting&&scrolled){ga('navidad_vio_ubicacion',{segundos:seg()});io.disconnect()}},{threshold:.6});io.observe(loc)}
+d.addEventListener('click',function(e){
+ var a=e.target.closest&&e.target.closest('a[href^="https://wa.me/"]');if(!a)return;
+ var lugar=a.getAttribute('data-lugar')||'otro',p={lugar:lugar,segundos:seg(),oferta:20};
+ ga('clic_whatsapp',p);ga('belleza_dic_whatsapp',p);ga('navidad_whatsapp',p);ga('generate_lead',{lugar:lugar});
+ mt('ContactoWhatsApp');mt('Contact',true);
+ cl('set','wa_clic',lugar);cl('event','clic_whatsapp');
+},true);
+})();
+</script>
+</body>
+</html>
