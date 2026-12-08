@@ -213,13 +213,17 @@ h1 em{font-style:normal;color:var(--gold);text-shadow:0 0 22px rgba(255,211,107,
 .wa-ico{flex:none;width:48px;height:48px;border-radius:50%;background:#fff;display:grid;place-items:center;box-shadow:0 2px 8px rgba(0,0,0,.18)}
 .wa-ico svg{width:32px;height:32px;fill:#25D366}
 .wa-t{flex:1;display:flex;flex-direction:column;line-height:1.15;min-width:0}
-.wa-t b{font-size:1rem;white-space:nowrap;font-weight:800;color:#03200E}
+.wa-t b{font-size:.92rem;white-space:nowrap;font-weight:800;color:#03200E}
 .wa-t small{font-size:.78rem;font-weight:700;color:#0A3D1C;opacity:.9}
 .wa-go{flex:none;width:34px;height:34px;border-radius:50%;background:rgba(4,33,15,.9);display:grid;place-items:center;animation:wanudge 1s ease-in-out infinite}
 .wa-go svg{width:20px;height:20px;fill:none;stroke:#fff;stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round}
 @keyframes wanudge{0%,100%{transform:translateX(0)}50%{transform:translateX(5px)}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}#snow{display:none}}
 
+.w{display:flex;flex-direction:column;align-items:center;min-height:calc(100vh - 250px)}
+.bigarrow{margin-top:auto;padding-top:20px;width:min(46vw,190px);filter:drop-shadow(0 0 18px rgba(255,211,107,.6));animation:bigdown 1s ease-in-out infinite}
+.bigarrow svg{display:block;width:100%;height:auto}
+@keyframes bigdown{0%,100%{transform:translateY(-8px)}50%{transform:translateY(14px)}}
 .fine{max-width:520px;margin:0 auto;padding:0 0 150px;position:relative;z-index:2;text-align:center}
 .pie{font-size:.8rem;color:var(--mut);font-weight:700}
 </style>
@@ -227,13 +231,13 @@ h1 em{font-style:normal;color:var(--gold);text-shadow:0 0 22px rgba(255,211,107,
 <body>
 <canvas id="snow" aria-hidden="true"></canvas>
 <div class="lights" aria-hidden="true"></div>
-<div class="w"><h1><em>20 %</em> de descuento navideño</h1><p class="sub" style="margin-top:14px;color:#B6CCDA;font-weight:700">Toca el botón verde y escríbenos por WhatsApp.</p></div>
+<div class="w"><h1><em>20 %</em> de descuento navideño</h1><p class="sub" style="margin-top:14px;color:#B6CCDA;font-weight:700">Toca el botón verde y escríbenos por WhatsApp.</p><div class="bigarrow" aria-hidden="true"><svg viewBox="0 0 100 130"><path d="M32 0h36v62h26L50 128 6 62h26z" fill="#FFD36B" stroke="#25D366" stroke-width="6" stroke-linejoin="round"/></svg></div></div>
 <div class="fine"><p class="pie">Consultorio Dr. Olano · Av. Pacayal 1243, Carabayllo, Lima.</p><p class="pie" style="font-weight:500">Descuento sujeto a evaluación médica. Solo mayores de 18 años. Todo procedimiento tiene riesgos, que se explican en la evaluación médica. Los resultados no se garantizan.</p></div>
 <div class="wabar"><div class="wabar-in">
 <div class="wa-hint" aria-hidden="true"><span>Toca aquí para pedir tu 20 %</span> <svg viewBox="0 0 24 24"><path d="M12 4v15M5 13l7 7 7-7"/></svg></div>
 <a class="wa-cta" id="wacta" data-lugar="oferta_navidad" href="https://wa.me/51953358328?text=Hola%20Dr.%20Olano%2C%20quiero%20mi%2020%25%20de%20descuento%20navide%C3%B1o" target="_blank" rel="noopener" aria-label="Obtener mi 20 por ciento de descuento navideño por WhatsApp">
 <span class="wa-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg></span>
-<span class="wa-t"><b>Obtener mi 20 % de descuento</b><small>Te respondemos al instante</small></span>
+<span class="wa-t"><b>Quiero mi 20 % de descuento</b><small>Te respondemos al instante</small></span>
 <span class="wa-go"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
 </a>
 </div></div>
